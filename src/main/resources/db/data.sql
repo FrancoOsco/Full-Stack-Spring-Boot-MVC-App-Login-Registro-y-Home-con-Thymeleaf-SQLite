@@ -1,0 +1,1 @@
+-- Inicialización de datos (archivo puede estar vacío o contener datos iniciales)
