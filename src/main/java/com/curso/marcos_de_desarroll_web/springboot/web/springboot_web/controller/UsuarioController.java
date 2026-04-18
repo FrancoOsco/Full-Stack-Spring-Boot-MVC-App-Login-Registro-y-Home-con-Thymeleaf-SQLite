@@ -41,4 +41,65 @@ public class UsuarioController {
         model.addAttribute("nombreUsuario", usuario.getNombre());
         return "home";
     }
+
+    @GetMapping("/about")
+    public String about() {
+        return "about";
+    }
+
+    @GetMapping("/service")
+    public String service() {
+        return "service";
+    }
+
+    @GetMapping("/product")
+    public String product() {
+        return "product";
+    }
+
+    @GetMapping("/price")
+    public String price() {
+        return "price";
+    }
+
+    @GetMapping("/team")
+    public String team() {
+        return "team";
+    }
+
+    @GetMapping("/testimonial")
+    public String testimonial() {
+        return "testimonial";
+    }
+
+    @GetMapping("/blog")
+    public String blog() {
+        return "blog";
+    }
+
+    @GetMapping("/detail")
+    public String detail() {
+        return "detail";
+    }
+
+    @GetMapping("/contact")
+    public String contact() {
+        return "contact";
+    }
+
+    @GetMapping("/perfil")
+    public String perfil(Model model, Authentication authentication) {
+        String username = authentication.getName();
+        Usuario usuario = usuarioService.buscarPorUsername(username);
+        model.addAttribute("usuario", usuario);
+        return "perfil";
+    }
+
+    @GetMapping("/mi-cuenta")
+    public String miCuenta(Model model, Authentication authentication) {
+        String username = authentication.getName();
+        Usuario usuario = usuarioService.buscarPorUsername(username);
+        model.addAttribute("usuario", usuario);
+        return "mi-cuenta";
+    }
 }
